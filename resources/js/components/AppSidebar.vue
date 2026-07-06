@@ -28,13 +28,23 @@ import {
     SidebarMenuItem,
 } from '@/components/ui/sidebar';
 import { type NavItem, type NavSection as NavSectionType } from '@/types';
-import { dashboard } from '@/wayfinder/routes';
+import { dashboard,crypto,socialmedia } from '@/wayfinder/routes';
 import AppLogo from './AppLogo.vue';
 
 const crmNavItems: NavItem[] = [
     {
         title: 'Dashboard',
         href: dashboard(),
+        icon: LayoutGrid,
+    },
+    {
+        title: 'Crypto',
+        href: crypto(),
+        icon: LayoutGrid,
+    },
+    {
+        title: 'Social Media',
+        href: socialmedia(),
         icon: LayoutGrid,
     },
     {

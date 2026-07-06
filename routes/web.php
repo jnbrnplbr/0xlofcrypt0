@@ -8,8 +8,9 @@ Route::redirect('/', '/login')->name('home');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('dashboard', Crm\DashboardController::class)->name('dashboard');
-
-    // CRM Routes
+    Route::get('crypto', [Crm\CryptoController::class, 'index'])->name('crypto');
+    Route::get('social-media', [Crm\SocialMediaController::class, 'index'])->name('socialmedia');
+    // CRM Routes   
     Route::resource('contacts', Crm\ContactController::class);
     Route::post('contacts/{contact}/favorite', [Crm\ContactController::class, 'favorite'])->name('contacts.favorite');
     Route::resource('organizations', Crm\OrganizationController::class)->only(['index', 'show', 'update']);
